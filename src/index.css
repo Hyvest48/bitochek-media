@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Golos Text", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #090807;
+  --color-surface: #13110F;
+  --color-elevated: #1B1714;
+  --color-hairline: #2B241E;
+  --color-gold: #F5A623;
+  --color-gold-bright: #FBBF24;
+  --color-leather: #C68642;
+  --color-ink: #F5F3EF;
+  --color-muted: #9E968D;
+}
+
+@layer base {
+  html {
+    background-color: #090807;
+    color: #F5F3EF;
+    font-family: var(--font-sans);
+  }
+
+  html.lite {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #090807;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F5A623;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Liquid obsidian-gold ambient background */
+.bg-liquid-gold {
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(198, 134, 66, 0.16) 0%, transparent 70%),
+    radial-gradient(45% 40% at 85% 25%, rgba(245, 166, 35, 0.08) 0%, transparent 68%),
+    radial-gradient(40% 35% at 15% 65%, rgba(198, 134, 66, 0.07) 0%, transparent 70%),
+    #090807;
+}
+
+/* Frosted glass card inspired by leanhustle.net, tailored to warm obsidian + gold */
+.glass-card {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 248, 235, 0.065) 0%,
+    rgba(198, 134, 66, 0.04) 44%,
+    rgba(18, 14, 11, 0.48) 100%
+  );
+  border: 1px solid rgba(245, 224, 195, 0.11);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 166, 35, 0.14),
+    transparent 65%
+  );
+}
+
+.glass-card:hover {
+  border-color: rgba(245, 166, 35, 0.38);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.75);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+/* Animated rotating liquid-gold border (.hot-card) inspired by leanhustle.net */
+@keyframes liquid-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hot-border {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hot-border::after {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  z-index: -2;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(198, 134, 66, 0.25) 55deg,
+    #f5a623 110deg,
+    #fde68a 140deg,
+    #c68642 185deg,
+    transparent 245deg,
+    transparent 360deg
+  );
+  animation: liquid-spin 10s linear infinite;
+}
+
+.hot-border:hover::after {
+  animation-direction: reverse;
+  animation-duration: 7s;
+}
+
+.hot-border-inner {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(160deg, #171310 0%, #0E0C0A 100%);
+  border-radius: inherit;
+}
+
+/* Gentle float for hero wallet emblem */
+@keyframes wallet-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.8deg);
+  }
+}
+
+.wallet-float {
+  animation: wallet-float 6.5s ease-in-out infinite;
+}
+
+@keyframes orbit-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-ring {
+  animation: orbit-rotate 26s linear infinite;
+}
+
+.wallet-mask {
+  mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 58%, transparent 100%);
+}
+
+/* Lite mode (adapted from leanhustle.net for low-power devices) */
+html.lite .glass-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #14110F !important;
+}
+
+html.lite .hot-border::after,
+html.lite .wallet-float,
+html.lite .orbit-ring {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hot-border::after,
+  .wallet-float,
+  .orbit-ring {
+    animation: none !important;
+  }
+}
