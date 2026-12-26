@@ -9,15 +9,8 @@ interface HeroProps {
 }
 
 export function Hero({ lang, lite }: HeroProps) {
-  const stats = [
-    { value: '39.7K+', label: lang === 'ru' ? 'Подписчиков в TG' : 'TG Subscribers' },
-    { value: '3.8K', label: lang === 'ru' ? 'Участников в чате' : 'Active Chat' },
-    { value: 'ADS DAO', label: lang === 'ru' ? 'Закуп рекламы' : 'Crypto Ad Buying' },
-    { value: '@manaxer2', label: lang === 'ru' ? 'Менеджер по рекламе' : 'Ad Manager' },
-  ];
-
   return (
-    <section className="relative overflow-hidden border-b border-[#F5E0C3]/[0.08] py-14 sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden border-b border-[#F5E0C3]/[0.08] py-16 sm:py-24 lg:py-28">
       {!lite && <AmbientCanvas />}
 
       <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 text-center sm:px-6">
@@ -43,14 +36,13 @@ export function Hero({ lang, lite }: HeroProps) {
           </a>
         </motion.div>
 
-        {/* Centered emblem lockup adapted from leanhustle.net: floating Bitochek wallet + rotating orbital text ring */}
+        {/* Centered emblem lockup: floating Bitochek wallet + rotating orbital text ring */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="relative mb-8 flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64"
         >
-          {/* Rotating orbital text ring */}
           <svg
             viewBox="0 0 260 260"
             className="orbit-ring pointer-events-none absolute inset-0 h-full w-full"
@@ -76,13 +68,11 @@ export function Hero({ lang, lite }: HeroProps) {
             </text>
           </svg>
 
-          {/* Subtle golden halo */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-8 rounded-full bg-[#F5A623]/15 blur-2xl"
           />
 
-          {/* Floating leather wallet + gold Bitcoin emblem */}
           <div className="wallet-float relative h-40 w-40 overflow-hidden rounded-full border border-[#C68642]/45 bg-[#090807] p-1.5 shadow-[0_0_50px_rgba(245,166,35,0.16)] sm:h-44 sm:w-44">
             <img
               src="/bitochek-wallet.jpg"
@@ -110,7 +100,7 @@ export function Hero({ lang, lite }: HeroProps) {
           )}
         </motion.h1>
 
-        {/* Authentic positioning from Kesha's voice note */}
+        {/* Positioning */}
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -149,23 +139,6 @@ export function Hero({ lang, lite }: HeroProps) {
             <span>Bitochek ADS DAO</span>
             <ArrowUpRight className="h-4 w-4 text-[#9E968D]" />
           </a>
-        </motion.div>
-
-        {/* 4 Glass Stat Pills */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.26 }}
-          className="mt-12 grid w-full grid-cols-2 gap-3 sm:grid-cols-4"
-        >
-          {stats.map((s) => (
-            <div key={s.label} className="glass-card rounded-2xl px-4 py-4 text-center">
-              <div className="font-mono text-lg font-bold text-[#F5A623] tabular-nums sm:text-xl">
-                {s.value}
-              </div>
-              <div className="mt-1 text-[11px] text-[#9E968D]">{s.label}</div>
-            </div>
-          ))}
         </motion.div>
       </div>
     </section>
